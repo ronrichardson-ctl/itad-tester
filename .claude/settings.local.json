@@ -4,7 +4,9 @@
       "Bash(cargo build *)",
       "Bash(cargo test *)",
       "Bash(cargo clippy *)",
-      "Bash(cargo run *)"
+      "Bash(cargo run *)",
+      "Bash(python3 -)",
+      "Bash(cargo --version)"
     ]
   }
 }

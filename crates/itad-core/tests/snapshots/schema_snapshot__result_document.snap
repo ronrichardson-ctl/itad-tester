@@ -1,0 +1,324 @@
+---
+source: crates/itad-core/tests/schema_snapshot.rs
+expression: sentinel_document()
+---
+{
+  "schema_version": "1.1",
+  "run_uuid": "00000000-0000-4000-8000-00000000abcd",
+  "agent": {
+    "name": "itad-tester",
+    "version": "0.0.0-sentinel",
+    "iso_build": "00000000"
+  },
+  "technician": "Sentinel Tech",
+  "started_at": "2026-01-02T03:04:05Z",
+  "finished_at": "2026-01-02T03:14:05Z",
+  "unit_id": {
+    "canonical": "DELL-5DKL3Q2",
+    "sources": [
+      {
+        "kind": "bios_serial",
+        "value": "5DKL3Q2",
+        "confidence": "high"
+      },
+      {
+        "kind": "mac",
+        "value": "a4:bb:6d:00:11:22",
+        "confidence": "medium"
+      }
+    ],
+    "manually_overridden": false
+  },
+  "inventory": {
+    "cpu": {
+      "vendor": "GenuineIntel",
+      "model": "Intel(R) Core(TM) i7-1260P",
+      "physical_cores": 12,
+      "logical_cores": 16,
+      "max_clock_mhz": 4700,
+      "min_clock_mhz": 400,
+      "microcode": "0x42c",
+      "flags": [
+        "sse4_2",
+        "avx2",
+        "vmx"
+      ],
+      "virtualization": true,
+      "family": 6,
+      "model_id": 154,
+      "stepping": 3,
+      "socket": "BGA1744",
+      "performance_cores": 4,
+      "efficiency_cores": 8,
+      "cache": {
+        "l1d_bytes": 49152,
+        "l1i_bytes": 32768,
+        "l2_bytes": 1310720,
+        "l3_bytes": 18874368
+      }
+    },
+    "memory": {
+      "total_bytes": 17179869184,
+      "modules": [
+        {
+          "slot": "Controller0-ChannelA-DIMM0",
+          "size_bytes": 8589934592,
+          "speed_mts": 4800,
+          "manufacturer": "Samsung",
+          "part_number": "M425R1GB4BB0-CQKOL",
+          "serial": "4231ABCD",
+          "form_factor": "SODIMM",
+          "memory_type": "DDR5",
+          "populated": true
+        }
+      ],
+      "ecc_capable": false
+    },
+    "storage": [
+      {
+        "device": "/dev/nvme0n1",
+        "model": "Samsung SSD 980 PRO 1TB",
+        "serial": "S5GXNX0R12345A",
+        "firmware": "5B2QGXA7",
+        "size_bytes": 1000204886016,
+        "bus": "nvme",
+        "rotational": false,
+        "smart_supported": true,
+        "smart_passed": true,
+        "smart_attributes": [
+          {
+            "id": 194,
+            "name": "Temperature_Celsius",
+            "value": "061",
+            "worst": "055",
+            "threshold": "000",
+            "raw": "39"
+          }
+        ],
+        "temperature_celsius": 39,
+        "nvme_health": {
+          "critical_warning": 0,
+          "temperature_celsius": 39,
+          "available_spare_pct": 100,
+          "available_spare_threshold_pct": 10,
+          "percentage_used": 2,
+          "power_on_hours": 1234,
+          "unsafe_shutdowns": 7,
+          "media_errors": 0
+        }
+      }
+    ],
+    "gpu": [
+      {
+        "vendor": "Intel Corporation",
+        "model": "Iris Xe Graphics",
+        "pci_id": "8086:46a6",
+        "driver": "i915",
+        "vram_bytes": 134217728,
+        "vram_dynamic": true,
+        "subsystem_id": "8D08103C",
+        "edid": {
+          "manufacturer": "BOE",
+          "model": "0x095F",
+          "serial": "0",
+          "year": 2022,
+          "native_resolution": [
+            1920,
+            1200
+          ]
+        }
+      }
+    ],
+    "displays": [
+      {
+        "connector": "eDP-1",
+        "builtin": true,
+        "manufacturer": "BOE",
+        "model": "NE140WUM-N6G",
+        "serial": "0",
+        "year": 2022,
+        "native_resolution": [
+          1920,
+          1200
+        ],
+        "current_resolution": [
+          1920,
+          1200
+        ],
+        "refresh_hz": 60,
+        "size_mm": [
+          302,
+          188
+        ]
+      }
+    ],
+    "network": [
+      {
+        "name": "enp0s31f6",
+        "mac": "a4:bb:6d:00:11:22",
+        "kind": "ethernet",
+        "speed_mbps": 1000,
+        "link_up": true,
+        "driver": "e1000e",
+        "vendor": "Intel Corporation",
+        "model": "Ethernet Connection (16) I219-LM",
+        "is_virtual": false,
+        "internal": false,
+        "mtu": 1500,
+        "duplex": "full"
+      }
+    ],
+    "firmware": {
+      "vendor": "Dell Inc.",
+      "version": "1.14.0",
+      "release_date": "06/01/2023",
+      "uefi": true,
+      "secure_boot": true,
+      "tpm": {
+        "present": true,
+        "version": "2.0",
+        "manufacturer": "STMicroelectronics"
+      }
+    },
+    "baseboard": {
+      "manufacturer": "Dell Inc.",
+      "product": "0ABCDE",
+      "version": "A00",
+      "serial": "/5DKL3Q2/CN1234",
+      "asset_tag": "Not Specified",
+      "mem_max_bytes": 68719476736,
+      "mem_slots": 2
+    },
+    "power": {
+      "ac_present": true,
+      "battery": {
+        "present": true,
+        "manufacturer": "SMP",
+        "model": "DELL ABCD123",
+        "serial": "0001",
+        "design_capacity_mwh": 60000,
+        "full_capacity_mwh": 54000,
+        "cycle_count": 142,
+        "health_pct": 90
+      }
+    },
+    "sensors": {
+      "thermal_zones": [
+        {
+          "name": "x86_pkg_temp",
+          "temperature_c": 45.0,
+          "critical_c": 100.0
+        }
+      ],
+      "fans": [
+        {
+          "name": "Processor Fan",
+          "rpm": 2400
+        }
+      ]
+    },
+    "chassis": {
+      "vendor": "Dell Inc.",
+      "product": "Latitude 7430",
+      "version": "Not Specified",
+      "serial": "5DKL3Q2",
+      "chassis_type": "Laptop",
+      "asset_tag": "CTL-00042",
+      "sku": "0ABC"
+    },
+    "audio": [
+      {
+        "id": "sof-hda-dsp",
+        "vendor": "Intel Corporation",
+        "model": "Alder Lake PCH-P High Definition Audio",
+        "driver": "snd_hda_intel",
+        "kind": "hda"
+      }
+    ],
+    "usb_controllers": [
+      {
+        "vendor": "Intel Corporation",
+        "model": "Alder Lake-P Thunderbolt 4 USB Controller",
+        "pci_id": "0000:00:0d.0",
+        "driver": "xhci_hcd",
+        "usb_version": "4.0",
+        "port_count": 2
+      }
+    ],
+    "cameras": [
+      {
+        "device": "/dev/video0",
+        "name": "Integrated Webcam",
+        "driver": "uvcvideo"
+      }
+    ],
+    "bluetooth": {
+      "name": "hci0",
+      "address": "a4:bb:6d:00:33:44",
+      "manufacturer": "Intel Corp."
+    }
+  },
+  "tests": [
+    {
+      "name": "ram_quick",
+      "category": "ram",
+      "mode": "auto",
+      "started_at": "2026-01-02T03:05:00Z",
+      "duration_ms": 47220,
+      "status": "pass",
+      "details": {
+        "bytes_tested": 1073741824
+      },
+      "issues": []
+    },
+    {
+      "name": "display_visual",
+      "category": "display",
+      "mode": "interactive",
+      "started_at": "2026-01-02T03:10:00Z",
+      "duration_ms": 8000,
+      "status": "fail",
+      "details": {
+        "technician_note": "dead pixel column"
+      },
+      "issues": [
+        {
+          "severity": "fail",
+          "category": "display",
+          "code": "DISPLAY_DEAD_PIXELS",
+          "message": "Technician reported a dead pixel column",
+          "context": {
+            "connector": "eDP-1"
+          }
+        }
+      ]
+    }
+  ],
+  "issues": [
+    {
+      "severity": "fail",
+      "category": "display",
+      "code": "DISPLAY_DEAD_PIXELS",
+      "message": "Technician reported a dead pixel column",
+      "context": {
+        "connector": "eDP-1"
+      }
+    },
+    {
+      "severity": "warn",
+      "category": "battery",
+      "code": "BATTERY_WEAR_HIGH",
+      "message": "Battery health at 90% of design capacity",
+      "context": {
+        "health_pct": 90
+      }
+    },
+    {
+      "severity": "info",
+      "category": "firmware",
+      "code": "SECURE_BOOT_ENABLED",
+      "message": "Secure Boot is enabled"
+    }
+  ],
+  "verdict": "fail"
+}

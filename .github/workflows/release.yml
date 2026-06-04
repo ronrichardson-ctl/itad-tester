@@ -1,0 +1,117 @@
+name: release
+
+# Manual, tag-driven releases. The maintainer bumps Cargo.toml, commits, and
+# pushes an annotated `vX.Y.Z` tag; that tag push triggers this workflow.
+# See CLAUDE.md "Release process" for the bump-and-tag steps.
+on:
+  push:
+    tags: ['v*.*.*']
+
+permissions:
+  contents: write   # creating the GitHub Release
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  # Gate: the tag must match Cargo.toml's version and be strictly greater than
+  # the previous tag. A mismatch publishes nothing — delete the tag
+  # (`git push --delete origin vX.Y.Z`), fix, and re-tag.
+  validate-tag:
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.check.outputs.version }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # all tags needed for the monotonic check
+      - id: check
+        run: |
+          set -euo pipefail
+          tag="${GITHUB_REF_NAME}"          # e.g. v0.2.0
+          version="${tag#v}"                # 0.2.0
+          cargo_v="$(awk -F'"' '/^version/ {print $2; exit}' Cargo.toml)"
+          if [ "$version" != "$cargo_v" ]; then
+            echo "::error::tag $tag does not match Cargo.toml version $cargo_v"
+            exit 1
+          fi
+          prev="$(git tag --sort=-v:refname | grep -v "^${tag}$" | head -1 || true)"
+          if [ -n "$prev" ] && ! printf '%s\n%s\n' "${prev#v}" "$version" | sort -V -C; then
+            echo "::error::version $version is not greater than previous tag $prev"
+            exit 1
+          fi
+          echo "Validated $tag (previous: ${prev:-none})"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+
+  build-iso:
+    needs: validate-tag
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/setup-buildx-action@v3
+      - uses: actions/cache@v4
+        with:
+          path: |
+            .docker-cargo
+            target-docker
+          key: docker-cargo-release-${{ hashFiles('Cargo.lock') }}
+          restore-keys: docker-cargo-
+      - run: make -C iso iso-docker
+      - uses: actions/upload-artifact@v4
+        with:
+          name: iso
+          path: iso/out/*
+
+  # Released binaries are built inside debian:bookworm so their glibc matches
+  # the ISO (same reason `make iso-docker` exists) — a binary linked against a
+  # newer host glibc would fail on a Bookworm target.
+  build-binaries:
+    needs: validate-tag
+    runs-on: ubuntu-latest
+    container: debian:bookworm
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install build deps
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends \
+            build-essential pkg-config libssl-dev curl ca-certificates git
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - run: cargo build --release --locked --bin itad-tester --bin itad-imager
+      - name: Stage binaries + checksums
+        run: |
+          mkdir -p out
+          cp target/release/itad-tester target/release/itad-imager out/
+          cd out
+          for f in itad-tester itad-imager; do sha256sum "$f" > "$f.sha256"; done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: binaries
+          path: out/*
+
+  publish:
+    needs: [build-iso, build-binaries]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist
+          merge-multiple: true
+      - name: Render release notes from CHANGELOG
+        run: |
+          ver="${GITHUB_REF_NAME#v}"
+          ./scripts/extract-changelog.sh "$ver" > RELEASE_BODY.md || true
+          if [ ! -s RELEASE_BODY.md ]; then
+            echo "Release ${GITHUB_REF_NAME}." > RELEASE_BODY.md
+          fi
+      # Draft release: artifacts are attached, but you review and click Publish.
+      - uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ github.ref_name }}
+          name: ${{ github.ref_name }}
+          body_path: RELEASE_BODY.md
+          files: dist/*
+          draft: true
+          fail_on_unmatched_files: true

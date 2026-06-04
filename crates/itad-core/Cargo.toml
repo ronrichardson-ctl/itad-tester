@@ -12,3 +12,7 @@ serde_json  = { workspace = true }
 chrono      = { workspace = true }
 uuid        = { workspace = true }
 thiserror   = { workspace = true }
+
+[dev-dependencies]
+# Snapshot the serialized result schema so a field rename/removal fails CI.
+insta = { version = "1", features = ["json"] }

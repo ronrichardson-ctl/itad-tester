@@ -81,6 +81,30 @@ The JSON shape in `itad-core::result::ResultDocument` is the canonical wire/disk
 - Backward-incompatible changes bump the major component of `SCHEMA_VERSION`.
 - **Existing `IssueCode` values are never repurposed.** New codes are appended.
 - `iso_build` is populated from the `ITAD_ISO_BUILD` env var at compile time (set by `iso/Makefile` to `$(date -u +%Y%m%d)`); building outside the Makefile leaves it `None` — that's expected for dev runs.
+- A snapshot test (`crates/itad-core/tests/schema_snapshot.rs`, via `insta`) serializes a fully-populated sentinel `ResultDocument` and diffs it against `tests/snapshots/`. A field rename/removal/retag fails CI. For an **intentional** change: make it, regenerate with `INSTA_UPDATE=always cargo test -p itad-core --test schema_snapshot`, and bump `SCHEMA_VERSION` in the same commit (the snapshot embeds it, so forgetting to bump shows up in the diff).
+
+## CI & release (GitHub Actions)
+
+Two workflows, two independent version dimensions:
+- **Agent version** = `Cargo.toml` `workspace.package.version` (embedded in result docs via `env!("CARGO_PKG_VERSION")`). Bumps every release.
+- **Result schema version** = `itad-core::result::SCHEMA_VERSION`. Bumps only when the JSON shape changes; always rides along in a release.
+
+`.github/workflows/ci.yml` (push to `main` + PRs): `lint` (fmt + clippy) ∥ `test` (workspace) → `iso` (`make iso-docker`) → `qemu-smoke` (`scripts/qemu-smoke.sh` boots the ISO headlessly under QEMU and asserts a non-blank framebuffer via QMP screendump — permissive by design; see the script header for why it inspects the screen instead of grepping a serial log).
+
+`.github/workflows/release.yml` (on `v*.*.*` tag push): `validate-tag` (tag must equal `Cargo.toml` version and exceed the previous tag) → `build-iso` + `build-binaries` (inside `debian:bookworm` to match ISO libc) → `publish` (draft GitHub Release; body comes from `scripts/extract-changelog.sh`).
+
+**Cutting a release** — manual, tag-driven (no `cargo-release` machinery):
+```sh
+# 1. Bump the version (and SCHEMA_VERSION too, in the same commit, if the shape changed).
+#    Move CHANGELOG.md's [Unreleased] entries under a new ## [X.Y.Z] - DATE heading.
+sed -i 's/^version = "0.1.0"/version = "0.2.0"/' Cargo.toml
+cargo build --workspace            # 2. refresh Cargo.lock so --locked CI stays happy
+git add Cargo.toml Cargo.lock CHANGELOG.md
+git commit -m "chore: release 0.2.0"
+git tag -a v0.2.0 -m "Release 0.2.0"
+git push origin main v0.2.0        # push commit + tag together
+```
+If `validate-tag` rejects it, nothing publishes: `git push --delete origin v0.2.0`, fix, re-tag.
 
 ## ISO build pipeline (what `make iso` actually does)
 

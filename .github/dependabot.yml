@@ -1,0 +1,19 @@
+version: 2
+updates:
+  # Rust dependencies. Each PR runs the full CI matrix (including the ISO build
+  # and QEMU smoke), so a breaking bump can't merge green.
+  - package-ecosystem: cargo
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: "chore(deps)"
+
+  # The actions pinned in .github/workflows/.
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    commit-message:
+      prefix: "chore(ci)"
