@@ -1,0 +1,44 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/itad-core",
+    "crates/itad-collect",
+    "crates/itad-tests",
+    "crates/itad-tui",
+    "crates/itad-sink",
+    "crates/itad-imager",
+    "bin/itad-tester",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.80"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/closetheloop/itad-tester"
+
+[workspace.dependencies]
+itad-core    = { path = "crates/itad-core" }
+itad-collect = { path = "crates/itad-collect" }
+itad-tests   = { path = "crates/itad-tests" }
+itad-tui     = { path = "crates/itad-tui" }
+itad-sink    = { path = "crates/itad-sink" }
+
+anyhow      = "1"
+thiserror   = "1"
+serde       = { version = "1", features = ["derive"] }
+serde_json  = "1"
+chrono      = { version = "0.4", default-features = false, features = ["clock", "serde"] }
+uuid        = { version = "1", features = ["v4", "serde"] }
+tracing     = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+
+[profile.release]
+lto = "fat"
+codegen-units = 1
+strip = "symbols"
+panic = "abort"
+opt-level = "z"
+
+[profile.dev]
+opt-level = 0

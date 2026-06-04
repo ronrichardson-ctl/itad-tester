@@ -1,0 +1,23 @@
+{
+  "deployment_id": "facility-acme-bench-3",
+  "technician": "default-tech-name",
+  "network": {
+    "wifi": {
+      "ssid": "REPLACE_ME_SSID",
+      "psk": "REPLACE_ME_PSK"
+    }
+  },
+  "api": {
+    "url": "https://itad.example.com/api/v1/results",
+    "auth": { "kind": "bearer", "token": "REPLACE_ME" },
+    "timeout_ms": 10000
+  },
+  "tests": {
+    "ram_quick":       { "enabled": true,  "duration_secs": 45 },
+    "smart_summary":   { "enabled": true },
+    "nvme_health":     { "enabled": true },
+    "storage_surface": { "enabled": true,  "sample_count": 64 },
+    "battery_health":  { "enabled": true },
+    "network_link":    { "enabled": true }
+  }
+}

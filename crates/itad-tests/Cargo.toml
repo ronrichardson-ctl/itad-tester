@@ -1,0 +1,19 @@
+[package]
+name = "itad-tests"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "Test runner and concrete test implementations for ITAD Tester"
+
+[dependencies]
+itad-core    = { workspace = true }
+itad-collect = { workspace = true }
+anyhow       = { workspace = true }
+thiserror    = { workspace = true }
+serde        = { workspace = true }
+serde_json   = { workspace = true }
+chrono       = { workspace = true }
+tracing      = { workspace = true }
+crossbeam-channel = "0.5"
+rayon        = "1"

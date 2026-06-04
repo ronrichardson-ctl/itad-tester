@@ -1,0 +1,21 @@
+[Unit]
+Description=ITAD Tester (TUI on tty1)
+After=basic.target multi-user.target NetworkManager.service
+Conflicts=getty@tty1.service
+DefaultDependencies=no
+ConditionPathExists=/usr/local/bin/itad-tester
+
+[Service]
+Type=idle
+StandardInput=tty
+StandardOutput=tty
+StandardError=journal
+TTYPath=/dev/tty1
+TTYReset=yes
+TTYVHangup=yes
+ExecStart=/usr/local/bin/itad-tester
+Restart=on-failure
+RestartSec=2
+
+[Install]
+WantedBy=multi-user.target

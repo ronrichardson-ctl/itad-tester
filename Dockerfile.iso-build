@@ -1,0 +1,57 @@
+# Build environment for `make iso`. Use this when:
+#   * The host is WSL2 (debootstrap/chroot misbehave there)
+#   * The host is not Debian Bookworm (avoids glibc-ABI mismatch — the agent
+#     binary baked into the ISO must link against Bookworm's libc, otherwise
+#     it will fail to start on a freshly-booted live system)
+#   * You just don't want to apt-install the live-build toolchain on the host
+#
+# This image only contains the toolchain. Source is bind-mounted at runtime so
+# rebuilds are fast and no source ever lives in the image.
+#
+# Usage (from repo root):
+#   docker build -t itad-iso-builder -f Dockerfile.iso-build .
+#   docker run --rm --privileged -v "$PWD":/build -w /build \
+#       itad-iso-builder make -C iso iso
+#
+# Or via the wrapper target:
+#   cd iso && make iso-docker
+
+FROM debian:bookworm
+
+ENV DEBIAN_FRONTEND=noninteractive
+
+# live-build pulls debootstrap, xorriso etc. as deps — but we name them all
+# explicitly so the image is self-describing and reproducible.
+RUN apt-get update && apt-get install -y --no-install-recommends \
+        live-build \
+        debootstrap \
+        squashfs-tools \
+        xorriso \
+        isolinux \
+        syslinux-common \
+        grub-efi-amd64-bin \
+        mtools \
+        dosfstools \
+        build-essential \
+        pkg-config \
+        libssl-dev \
+        curl \
+        ca-certificates \
+        git \
+        make \
+        sudo \
+    && rm -rf /var/lib/apt/lists/*
+
+# Rust toolchain matches the workspace's MSRV. Installed system-wide so the
+# `make` invocation doesn't have to source ~/.cargo/env.
+RUN curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs \
+    | sh -s -- -y --default-toolchain stable --profile minimal \
+    && ln -sf /root/.cargo/bin/* /usr/local/bin/
+
+# Cache cargo registry and target dir inside the bind-mounted project dir so
+# builds are incremental across container invocations. These paths are added
+# to .gitignore upstream.
+ENV CARGO_HOME=/build/.docker-cargo
+ENV CARGO_TARGET_DIR=/build/target-docker
+
+WORKDIR /build

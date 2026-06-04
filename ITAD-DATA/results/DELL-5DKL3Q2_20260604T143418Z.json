@@ -1,0 +1,391 @@
+{
+  "schema_version": "1.1",
+  "run_uuid": "7a9c2b14-3e1f-4c8a-9f5d-6e2a1b8c4d50",
+  "agent": {
+    "name": "itad-tester",
+    "version": "0.1.0",
+    "iso_build": "20260604"
+  },
+  "technician": "default-tech-name",
+  "started_at": "2026-06-04T14:28:11Z",
+  "finished_at": "2026-06-04T14:34:18Z",
+  "unit_id": {
+    "canonical": "DELL-5DKL3Q2",
+    "sources": [
+      { "kind": "bios_serial", "value": "5DKL3Q2", "confidence": "high" },
+      { "kind": "system_uuid", "value": "4c4c4544-0044-4b10-804b-c2c04f335132", "confidence": "high" },
+      { "kind": "mb_serial",   "value": "/5DKL3Q2/CN129601C90096/", "confidence": "medium" },
+      { "kind": "mac",         "value": "a4:bb:6d:11:22:33", "confidence": "medium" }
+    ],
+    "manually_overridden": false
+  },
+  "inventory": {
+    "cpu": {
+      "vendor": "GenuineIntel",
+      "model": "Intel(R) Core(TM) i5-7500 CPU @ 3.40GHz",
+      "physical_cores": 4,
+      "logical_cores": 4,
+      "max_clock_mhz": 3800,
+      "min_clock_mhz": 800,
+      "microcode": "0xf6",
+      "flags": ["sse4_2", "avx2", "aes", "vmx", "rdrand", "hypervisor"],
+      "virtualization": true,
+      "family": 6,
+      "model_id": 158,
+      "stepping": 9,
+      "socket": "Socket LGA1151",
+      "performance_cores": null,
+      "efficiency_cores": null,
+      "cache": {
+        "l1d_bytes": 32768,
+        "l1i_bytes": 32768,
+        "l2_bytes": 262144,
+        "l3_bytes": 6291456
+      }
+    },
+    "memory": {
+      "total_bytes": 8589934592,
+      "modules": [
+        {
+          "slot": "DIMM A1",
+          "size_bytes": 4294967296,
+          "speed_mts": 2400,
+          "manufacturer": "Crucial",
+          "part_number": "CT4G4DFS824A.C8FN",
+          "serial": "E0123456",
+          "form_factor": "DIMM",
+          "memory_type": "DDR4",
+          "populated": true
+        },
+        {
+          "slot": "DIMM B1",
+          "size_bytes": 4294967296,
+          "speed_mts": 2400,
+          "manufacturer": "Crucial",
+          "part_number": "CT4G4DFS824A.C8FN",
+          "serial": "E0123457",
+          "form_factor": "DIMM",
+          "memory_type": "DDR4",
+          "populated": true
+        },
+        {
+          "slot": "DIMM A2",
+          "size_bytes": null,
+          "speed_mts": null,
+          "manufacturer": null,
+          "part_number": null,
+          "serial": null,
+          "form_factor": null,
+          "memory_type": null,
+          "populated": false
+        },
+        {
+          "slot": "DIMM B2",
+          "size_bytes": null,
+          "speed_mts": null,
+          "manufacturer": null,
+          "part_number": null,
+          "serial": null,
+          "form_factor": null,
+          "memory_type": null,
+          "populated": false
+        }
+      ],
+      "ecc_capable": false
+    },
+    "storage": [
+      {
+        "device": "/dev/sda",
+        "model": "Samsung SSD 850 EVO 250GB",
+        "serial": "S2R5NX0H123456X",
+        "firmware": "EMT02B6Q",
+        "size_bytes": 250059350016,
+        "bus": "sata",
+        "rotational": false,
+        "smart_supported": true,
+        "smart_passed": true,
+        "smart_attributes": [
+          { "id": 5,   "name": "Reallocated_Sector_Ct",  "value": "100", "worst": "100", "threshold": "10", "raw": "412" },
+          { "id": 9,   "name": "Power_On_Hours",          "value": "095", "worst": "095", "threshold": "0",  "raw": "23184" },
+          { "id": 12,  "name": "Power_Cycle_Count",       "value": "099", "worst": "099", "threshold": "0",  "raw": "1842" },
+          { "id": 177, "name": "Wear_Leveling_Count",     "value": "088", "worst": "088", "threshold": "0",  "raw": "128" },
+          { "id": 194, "name": "Temperature_Celsius",     "value": "065", "worst": "045", "threshold": "0",  "raw": "35 (Min/Max 22/42)" },
+          { "id": 197, "name": "Current_Pending_Sector",  "value": "100", "worst": "100", "threshold": "0",  "raw": "0" },
+          { "id": 198, "name": "Offline_Uncorrectable",   "value": "100", "worst": "100", "threshold": "0",  "raw": "0" }
+        ],
+        "temperature_celsius": 35,
+        "nvme_health": null
+      },
+      {
+        "device": "/dev/nvme0n1",
+        "model": "Samsung SSD 970 EVO Plus 500GB",
+        "serial": "S4EVNX0NA12345T",
+        "firmware": "2B2QEXM7",
+        "size_bytes": 500107862016,
+        "bus": "nvme",
+        "rotational": false,
+        "smart_supported": null,
+        "smart_passed": null,
+        "smart_attributes": [],
+        "temperature_celsius": 42,
+        "nvme_health": {
+          "critical_warning": 0,
+          "temperature_celsius": 42,
+          "available_spare_pct": 100,
+          "available_spare_threshold_pct": 10,
+          "percentage_used": 4,
+          "power_on_hours": 8910,
+          "unsafe_shutdowns": 17,
+          "media_errors": 0
+        }
+      }
+    ],
+    "gpu": [
+      {
+        "vendor": "Intel Corporation",
+        "model": "HD Graphics 630",
+        "pci_id": "00:02.0",
+        "driver": "i915",
+        "vram_bytes": null,
+        "vram_dynamic": true,
+        "subsystem_id": "1028:07a0",
+        "edid": {
+          "manufacturer": "DEL",
+          "model": "P2417H",
+          "serial": "MX-0VKD12-7C402-8AB",
+          "year": 2018,
+          "native_resolution": [1920, 1080]
+        }
+      }
+    ],
+    "displays": [
+      {
+        "connector": "DP-1",
+        "builtin": false,
+        "manufacturer": "DEL",
+        "model": "P2417H",
+        "serial": "MX-0VKD12-7C402-8AB",
+        "year": 2018,
+        "native_resolution": [1920, 1080],
+        "current_resolution": [1920, 1080],
+        "refresh_hz": 60,
+        "size_mm": [527, 296]
+      }
+    ],
+    "network": [
+      {
+        "name": "enp0s31f6",
+        "mac": "a4:bb:6d:11:22:33",
+        "kind": "ethernet",
+        "speed_mbps": 1000,
+        "link_up": true,
+        "driver": "e1000e",
+        "vendor": "Intel Corporation",
+        "model": "Ethernet Connection (4) I219-LM",
+        "is_virtual": false,
+        "internal": false,
+        "mtu": 1500,
+        "duplex": "full"
+      },
+      {
+        "name": "lo",
+        "mac": "00:00:00:00:00:00",
+        "kind": "other",
+        "speed_mbps": null,
+        "link_up": true,
+        "driver": null,
+        "vendor": null,
+        "model": null,
+        "is_virtual": true,
+        "internal": true,
+        "mtu": 65536,
+        "duplex": null
+      }
+    ],
+    "firmware": {
+      "vendor": "Dell Inc.",
+      "version": "1.27.0",
+      "release_date": "10/12/2023",
+      "uefi": true,
+      "secure_boot": false,
+      "tpm": {
+        "present": true,
+        "version": "2.0",
+        "manufacturer": "NTC"
+      }
+    },
+    "baseboard": {
+      "manufacturer": "Dell Inc.",
+      "product": "0VHRW3",
+      "version": "A00",
+      "serial": "/5DKL3Q2/CN129601C90096/",
+      "asset_tag": null,
+      "mem_max_bytes": 68719476736,
+      "mem_slots": 4
+    },
+    "power": {
+      "ac_present": true,
+      "battery": null
+    },
+    "sensors": {
+      "thermal_zones": [
+        { "name": "x86_pkg_temp", "temperature_c": 38.0, "critical_c": 100.0 },
+        { "name": "acpitz",       "temperature_c": 35.0, "critical_c": null }
+      ],
+      "fans": [
+        { "name": "chassis_fan", "rpm": 1280 }
+      ]
+    },
+    "chassis": {
+      "vendor": "Dell Inc.",
+      "product": "OptiPlex 7050",
+      "version": "01",
+      "serial": "5DKL3Q2",
+      "chassis_type": "Desktop",
+      "asset_tag": "CTL-DESK-0042",
+      "sku": "0770"
+    },
+    "audio": [
+      { "id": "PCH",  "vendor": null, "model": "HDA Intel PCH",  "driver": "HDA-Intel", "kind": "hda" },
+      { "id": "HDMI", "vendor": null, "model": "HDA Intel HDMI", "driver": "HDA-Intel", "kind": "hda" }
+    ],
+    "usb_controllers": [
+      {
+        "vendor": "0x8086",
+        "model":  "0xa2af",
+        "pci_id": "0000:00:14.0",
+        "driver": "xhci_hcd",
+        "usb_version": "3.0",
+        "port_count": 14
+      }
+    ],
+    "cameras": [],
+    "bluetooth": null
+  },
+  "tests": [
+    {
+      "name": "ram_quick",
+      "category": "ram",
+      "mode": "auto",
+      "started_at": "2026-06-04T14:28:18Z",
+      "duration_ms": 47220,
+      "status": "pass",
+      "details": { "buffer_bytes": 268435456, "passes": 2, "error_count": 0 },
+      "issues": []
+    },
+    {
+      "name": "smart_summary",
+      "category": "storage",
+      "mode": "auto",
+      "started_at": "2026-06-04T14:28:18Z",
+      "duration_ms": 312,
+      "status": "fail",
+      "details": { "disks_examined": 2 },
+      "issues": [
+        {
+          "severity": "fail",
+          "category": "storage",
+          "code": "SMART_REALLOCATED_SECTORS",
+          "message": "/dev/sda: Reallocated_Sector_Ct raw=412",
+          "context": { "device": "/dev/sda", "attribute_id": 5, "raw": 412 }
+        }
+      ]
+    },
+    {
+      "name": "nvme_health",
+      "category": "storage",
+      "mode": "auto",
+      "started_at": "2026-06-04T14:28:18Z",
+      "duration_ms": 188,
+      "status": "pass",
+      "issues": []
+    },
+    {
+      "name": "storage_surface",
+      "category": "storage",
+      "mode": "auto",
+      "started_at": "2026-06-04T14:28:19Z",
+      "duration_ms": 0,
+      "status": "skipped",
+      "details": { "reason": "surface sampling not yet wired" },
+      "issues": []
+    },
+    {
+      "name": "network_link",
+      "category": "network",
+      "mode": "auto",
+      "started_at": "2026-06-04T14:28:19Z",
+      "duration_ms": 0,
+      "status": "pass",
+      "issues": []
+    },
+    {
+      "name": "display",
+      "category": "display",
+      "mode": "interactive",
+      "started_at": "2026-06-04T14:29:30Z",
+      "duration_ms": 18400,
+      "status": "pass",
+      "issues": []
+    },
+    {
+      "name": "keyboard",
+      "category": "input",
+      "mode": "interactive",
+      "started_at": "2026-06-04T14:29:55Z",
+      "duration_ms": 42100,
+      "status": "pass",
+      "issues": []
+    },
+    {
+      "name": "touchpad",
+      "category": "input",
+      "mode": "interactive",
+      "started_at": "2026-06-04T14:30:42Z",
+      "duration_ms": 0,
+      "status": "skipped",
+      "details": { "technician_note": "desktop unit; no touchpad" },
+      "issues": []
+    },
+    {
+      "name": "webcam",
+      "category": "camera",
+      "mode": "interactive",
+      "started_at": "2026-06-04T14:30:48Z",
+      "duration_ms": 0,
+      "status": "skipped",
+      "details": { "technician_note": "no webcam on this chassis" },
+      "issues": []
+    },
+    {
+      "name": "microphone",
+      "category": "audio",
+      "mode": "interactive",
+      "started_at": "2026-06-04T14:30:52Z",
+      "duration_ms": 0,
+      "status": "skipped",
+      "details": { "technician_note": "no internal mic on desktop" },
+      "issues": []
+    },
+    {
+      "name": "speakers",
+      "category": "audio",
+      "mode": "interactive",
+      "started_at": "2026-06-04T14:30:58Z",
+      "duration_ms": 14210,
+      "status": "fail",
+      "details": { "technician_note": "right channel silent; suspect speaker or jack" },
+      "issues": []
+    }
+  ],
+  "issues": [
+    {
+      "severity": "fail",
+      "category": "storage",
+      "code": "SMART_REALLOCATED_SECTORS",
+      "message": "/dev/sda: Reallocated_Sector_Ct raw=412",
+      "context": { "device": "/dev/sda", "attribute_id": 5, "raw": 412 }
+    }
+  ],
+  "verdict": "fail"
+}

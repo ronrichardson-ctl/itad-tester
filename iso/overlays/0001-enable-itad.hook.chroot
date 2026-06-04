@@ -1,0 +1,11 @@
+#!/bin/sh
+# Run inside the live-build chroot: enable our service, mask getty@tty1, trim
+# down what ships in the squashfs.
+set -eu
+
+systemctl enable itad-tester.service || true
+systemctl mask getty@tty1.service || true
+
+# Drop documentation, locales we don't need, apt caches.
+rm -rf /usr/share/doc/* /usr/share/man/* /var/cache/apt/archives/*.deb /var/lib/apt/lists/*
+find /usr/share/locale -mindepth 1 -maxdepth 1 ! -name 'en*' -exec rm -rf {} +

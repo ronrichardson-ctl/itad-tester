@@ -1,0 +1,30 @@
+# Test tools the itad-tester binary shells out to.
+smartmontools
+nvme-cli
+dmidecode
+lshw
+pciutils
+usbutils
+alsa-utils
+v4l-utils
+iw
+ddcutil
+fwupd
+lm-sensors
+hdparm
+memtester
+acpid
+network-manager
+
+# Firmware coverage for older WiFi/GPU/Bluetooth.
+firmware-linux
+firmware-linux-nonfree
+firmware-iwlwifi
+firmware-realtek
+firmware-atheros
+firmware-brcm80211
+firmware-misc-nonfree
+
+# Minimal text-mode niceties.
+busybox
+ca-certificates
