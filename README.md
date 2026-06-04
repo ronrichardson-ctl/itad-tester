@@ -86,17 +86,43 @@ The Docker path always works; the native path is faster once it's set up but
 requires either Bookworm or accepting that the agent binary baked into the
 ISO must be rebuilt to match the ISO's libc.
 
-### Common to both paths
+### Common to both paths — build, test, and lint
 
-Required on the host to compile and run the agent / unit tests:
+This is everything `cargo build --workspace`, `cargo test --workspace`, and the
+lint gate (`cargo fmt` + `cargo clippy`) need. The test suite is fixture-driven —
+no root, no hardware-probe tools, no network — so nothing below is runtime-only.
 
 ```sh
-# Rust toolchain (user-local, no sudo)
+# 1. Rust toolchain (user-local, no sudo). MSRV is 1.80; stable is fine.
 curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --default-toolchain stable
 . "$HOME/.cargo/env"
+rustup component add clippy rustfmt     # fmt + clippy are part of CI; add them now
 
-# C toolchain + dev libraries (required by serde_json/getrandom/ureq build scripts)
-sudo apt install -y build-essential pkg-config libssl-dev
+# 2. C toolchain. Needed to LINK every Rust binary (cargo shells out to `cc`)
+#    and to compile the bundled C/asm in the `ring` crypto crate that backs
+#    ureq's rustls TLS. The project uses pure-Rust TLS — there is NO OpenSSL
+#    dependency, so libssl-dev / pkg-config are not required.
+sudo apt install -y build-essential     # Debian/Ubuntu
+# Fedora:  sudo dnf install -y @development-tools
+# Arch:    sudo pacman -S --needed base-devel
+```
+
+That's the complete dev+test prerequisite set. The packages below are only
+needed for tasks beyond `cargo test` — building the ISO, or running the agent
+against *real* hardware (see "Optional" notes in each section).
+
+### Optional: hardware-probe tools (only for `cargo run` on real hardware)
+
+The agent shells out to these at runtime to enrich the inventory, each via an
+*optional* call — a missing tool logs a warning and yields partial data, it
+never fails a run, and **the test suite never invokes them** (it reads captured
+fixtures instead). Install them only if you want `cargo run -p itad-tester --
+--inventory-only` to return full data on your dev box:
+
+```sh
+sudo apt install -y dmidecode smartmontools nvme-cli pciutils network-manager jq
+# dmidecode → DMI/SMBIOS  · smartmontools → smartctl  · nvme-cli → NVMe health
+# pciutils → lspci (GPU)  · network-manager → nmcli   · jq → pretty-print JSON
 ```
 
 ### Native ISO build (Debian Bookworm host only)
