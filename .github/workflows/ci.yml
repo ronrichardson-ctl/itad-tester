@@ -45,7 +45,7 @@ jobs:
       # CARGO_HOME=/build/.docker-cargo (mapped to these repo-root dirs), so we
       # cache them across runs. Cold build ~10 min; warm ~2 min.
       - name: Cache in-container cargo + target
-        uses: actions/cache@v4
+        uses: actions/cache@v5
         with:
           path: |
             .docker-cargo
