@@ -57,7 +57,7 @@ jobs:
           key: docker-cargo-release-${{ hashFiles('Cargo.lock') }}
           restore-keys: docker-cargo-
       - run: make -C iso iso-docker
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: iso
           path: iso/out/*
@@ -85,7 +85,7 @@ jobs:
           cp target/release/itad-tester target/release/itad-imager out/
           cd out
           for f in itad-tester itad-imager; do sha256sum "$f" > "$f.sha256"; done
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: binaries
           path: out/*
